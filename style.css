@@ -1,0 +1,131 @@
+/* موقع: تطور تقنيات الذكاء الاصطناعي وحدود قدراتها */
+:root {
+  --navy: #1b2a4a;
+  --teal: #0f6f6f;
+  --amber: #d98e2b;
+  --ink: #2a323e;
+  --gray: #5a6472;
+  --paper: #faf8f4;
+  --card: #efede4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  direction: rtl;
+}
+nav {
+  background: var(--navy);
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav .brand { color: #fff; font-weight: 700; font-size: 1.05rem; margin-left: auto; }
+nav a {
+  color: #c9d2e0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+nav a:hover, nav a.active { color: #fff; background: var(--teal); }
+header.hero {
+  background: linear-gradient(135deg, var(--navy), #24365c);
+  color: #fff;
+  padding: 70px 24px 60px;
+  text-align: center;
+}
+header.hero h1 { font-size: 2.4rem; margin-bottom: 14px; }
+header.hero p { color: #c9d2e0; max-width: 760px; margin: 0 auto; font-size: 1.1rem; }
+header.page {
+  background: var(--navy);
+  color: #fff;
+  padding: 46px 24px 38px;
+  text-align: center;
+}
+header.page h1 { font-size: 1.9rem; }
+header.page p { color: #c9d2e0; margin-top: 8px; }
+main { max-width: 1000px; margin: 0 auto; padding: 44px 22px 60px; }
+h2 {
+  color: var(--navy);
+  font-size: 1.45rem;
+  margin: 34px 0 12px;
+  padding-right: 14px;
+  border-right: 5px solid var(--teal);
+}
+h3 { color: var(--teal); margin: 20px 0 6px; font-size: 1.1rem; }
+p { margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 18px; }
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 22px;
+  border-right: 5px solid var(--teal);
+}
+.card h3 { margin-top: 0; color: var(--navy); }
+.card p:last-child { margin-bottom: 0; }
+.year {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 16px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+.timeline { border-right: 3px solid var(--teal); margin: 24px 12px 0 0; padding-right: 26px; }
+.timeline .card { margin-bottom: 18px; position: relative; }
+.timeline .card::before {
+  content: "";
+  position: absolute;
+  right: -36px;
+  top: 26px;
+  width: 14px;
+  height: 14px;
+  background: var(--amber);
+  border-radius: 50%;
+  border: 3px solid var(--paper);
+}
+.note {
+  background: #fdf3e2;
+  border-right: 5px solid var(--amber);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 22px 0;
+}
+ul.clean { list-style: none; margin: 10px 0; }
+ul.clean li { padding: 6px 0; border-bottom: 1px dashed #d8d4c8; }
+ul.clean li::before { content: "◂ "; color: var(--teal); font-weight: 700; }
+a.src { color: var(--teal); text-decoration: none; }
+a.src:hover { text-decoration: underline; }
+footer {
+  background: var(--navy);
+  color: #c9d2e0;
+  text-align: center;
+  padding: 26px 16px;
+  font-size: 0.9rem;
+}
+.btnrow { text-align: center; margin-top: 34px; }
+.btn {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  margin: 6px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+.btn:hover { background: var(--navy); }
+.btn.alt { background: var(--amber); color: var(--navy); }
