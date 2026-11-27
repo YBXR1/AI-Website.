@@ -1,80 +1,76 @@
-
 /* ========================================
-   AI PROJECT — X-RAY VISUAL IDENTITY
-   Black / Red / White / Dark Silver
-   Compatible with original HTML structure
+   AI PROJECT — X-RAY VISUAL IDENTITY (FINAL)
+   Black / Red / Bone-white / Dark Silver
+   Fonts: Alexandria (headings) + IBM Plex Sans Arabic (body)
+          + Space Grotesk (Latin)
+   الخطوط بتتحمّل من <link> في الـHTML مش من هنا
 ======================================== */
 
-/* 1. Color system */
+/* 1. Color + type system */
 :root {
-  --black: #090909;
-  --black-soft: #111111;
+  --black: #0a0a0a;
+  --black-soft: #121212;
   --black-card: #171717;
 
   --red: #b51220;
-  --red-light: #df2938;
+  --red-light: #e03a47;
 
-  --white: #f5f5f5;
-  --silver: #a6a6a6;
-  --gray: #777777;
+  --white: #f2efe9;
+  --silver: #a9a9a9;
+  --gray: #8c8c8c;
 
-  --text: #eeeeee;
-  --text-muted: #b5b5b5;
-  --border: #303030;
+  --text: #e8e6e1;
+  --text-muted: #b9b7b2;
+  --border: #2c2c2c;
 
-  --amber: #b51220;
-  --radius: 12px;
+  --amber: #b51220;          /* للتوافق مع القديم */
+  --radius: 10px;
   --transition: 0.25s ease;
+
+  --font-head: "Alexandria", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  /* Space Grotesk أولًا: مفيهوش عربي، فالعربي بيرجع لـPlex تلقائيًا
+     والإنجليزي بياخد Space Grotesk من غير كلاسات */
+  --font-body: "Space Grotesk", "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
 }
 
 /* 2. General */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-family: var(--font-body);
   background: var(--black);
   color: var(--text);
-  line-height: 2;
+  line-height: 2.1;
   direction: rtl;
   font-size: 17px;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: var(--red);
-  color: var(--white);
-}
+::selection { background: var(--red); color: var(--white); }
 
 /* 3. Navigation */
 nav {
-  background: rgba(9, 9, 9, 0.97);
+  background: rgba(10, 10, 10, 0.96);
+  backdrop-filter: blur(8px);
   padding: 14px 5%;
-
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-
   position: sticky;
   top: 0;
   z-index: 1000;
-
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
 }
 
 nav .brand {
+  font-family: var(--font-head);
   color: var(--white);
   font-weight: 700;
-  font-size: 19px;
+  font-size: 18px;
   margin-left: auto;
   white-space: nowrap;
 }
@@ -89,43 +85,37 @@ nav a {
   transition: var(--transition);
 }
 
-nav a:hover {
-  color: var(--white);
-  background: #252525;
-}
+nav a:hover { color: var(--white); background: #222; }
 
 nav a.active {
   color: var(--white);
   background: var(--red);
-  font-weight: bold;
+  font-weight: 600;
 }
 
-/* 4. Main hero header */
+/* 4. Hero */
 header.hero {
   background:
-    radial-gradient(
-      ellipse at top,
-      rgba(181, 18, 32, 0.2),
-      transparent 70%
-    ),
+    radial-gradient(ellipse at top, rgba(181, 18, 32, 0.2), transparent 70%),
     var(--black-soft);
-
   color: var(--white);
-  padding: 75px 24px 65px;
+  padding: 80px 24px 70px;
   text-align: center;
   border-bottom: 1px solid var(--border);
 }
 
 header.hero h1 {
+  font-family: var(--font-head);
   color: var(--white);
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1.5;
-  margin-bottom: 15px;
+  font-size: clamp(28px, 4.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 16px;
 }
 
 header.hero p {
   color: var(--text-muted);
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto;
   font-size: 1.1rem;
   line-height: 2;
@@ -134,29 +124,26 @@ header.hero p {
 /* 5. Inner page header */
 header.page {
   background:
-    radial-gradient(
-      ellipse at top,
-      rgba(181, 18, 32, 0.18),
-      transparent 70%
-    ),
+    radial-gradient(ellipse at top, rgba(181, 18, 32, 0.16), transparent 70%),
     var(--black-soft);
-
   color: var(--white);
-  padding: 60px 24px 50px;
+  padding: 58px 24px 48px;
   text-align: center;
   border-bottom: 1px solid var(--border);
 }
 
 header.page h1 {
+  font-family: var(--font-head);
   color: var(--white);
-  font-size: clamp(26px, 4vw, 38px);
-  line-height: 1.5;
+  font-size: clamp(25px, 3.8vw, 36px);
+  font-weight: 700;
+  line-height: 1.6;
 }
 
 header.page p {
   color: var(--text-muted);
   margin: 10px auto 0;
-  max-width: 750px;
+  max-width: 720px;
   line-height: 2;
 }
 
@@ -167,36 +154,40 @@ main {
   padding: 0 0 20px;
 }
 
-main p,
 p {
   color: var(--text-muted);
   margin-bottom: 18px;
-  line-height: 2.15;
+  line-height: 2.1;
 }
 
+main > p,
+.card p,
+.note p { max-width: 72ch; }
+
 h2 {
+  font-family: var(--font-head);
   color: var(--white);
   font-size: 25px;
-  margin: 48px 0 20px;
+  font-weight: 600;
+  margin: 50px 0 20px;
   padding-right: 15px;
   border-right: 4px solid var(--red);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 h3 {
+  font-family: var(--font-head);
   color: var(--red-light);
-  font-size: 20px;
+  font-size: 19px;
+  font-weight: 600;
   margin: 22px 0 10px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 /* 7. Grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 280px), 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 20px;
   margin: 25px 0 40px;
 }
@@ -211,33 +202,25 @@ h3 {
   transition: var(--transition);
 }
 
-.card:hover {
-  border-color: var(--red);
-  transform: translateY(-3px);
-}
+.card:hover { border-color: var(--red); transform: translateY(-3px); }
 
-.card h3 {
-  margin-top: 0;
-  color: var(--white);
-}
-
-.card p:last-child {
-  margin-bottom: 0;
-}
+.card h3 { margin-top: 0; color: var(--white); }
+.card p:last-child { margin-bottom: 0; }
 
 /* 9. Year labels */
 .year {
   display: inline-block;
+  font-family: var(--font-head);
   background: var(--red);
   color: var(--white);
-  font-weight: bold;
+  font-weight: 600;
   border-radius: 20px;
   padding: 3px 16px;
   margin-bottom: 12px;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
-/* 10. Timeline - supports old and new HTML */
+/* 10. Timeline */
 .timeline {
   border-right: 3px solid var(--red);
   margin: 30px 12px 0 0;
@@ -245,19 +228,16 @@ h3 {
 }
 
 .timeline .card,
-.timeline .item {
-  margin-bottom: 22px;
-  position: relative;
-}
+.timeline .item { margin-bottom: 22px; position: relative; }
 
 .timeline .card::before,
 .timeline .item::before {
   content: "";
   position: absolute;
-  right: -36px;
+  right: -37px;
   top: 25px;
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   background: var(--red);
   border-radius: 50%;
   border: 3px solid var(--black);
@@ -275,15 +255,9 @@ h3 {
 }
 
 /* 12. Lists */
-ul.clean,
-.clean {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0;
-}
+ul.clean, .clean { list-style: none; padding: 0; margin: 20px 0; }
 
-ul.clean li,
-.clean li {
+ul.clean li, .clean li {
   position: relative;
   padding: 10px 25px 10px 5px;
   margin-bottom: 8px;
@@ -292,8 +266,7 @@ ul.clean li,
   border-bottom: 1px solid var(--border);
 }
 
-ul.clean li::before,
-.clean li::before {
+ul.clean li::before, .clean li::before {
   content: "▪";
   position: absolute;
   right: 3px;
@@ -303,56 +276,34 @@ ul.clean li::before,
 }
 
 /* 13. Source links */
-a.src {
-  color: var(--red-light);
-  text-decoration: none;
-}
-
-a.src:hover {
-  text-decoration: underline;
-}
+a.src { color: var(--red-light); text-decoration: none; }
+a.src:hover { text-decoration: underline; }
 
 /* 14. General links */
-main a:not(.btn) {
-  color: var(--red-light);
-  text-decoration: none;
-}
-
-main a:not(.btn):hover {
-  text-decoration: underline;
-}
+main a:not(.btn) { color: var(--red-light); text-decoration: none; }
+main a:not(.btn):hover { text-decoration: underline; }
 
 /* 15. Buttons */
-.btnrow {
-  text-align: center;
-  margin: 45px 0 35px;
-}
+.btnrow { text-align: center; margin: 45px 0 35px; }
 
 .btn {
   display: inline-block;
+  font-family: var(--font-head);
   background: var(--red);
   color: var(--white);
   text-decoration: none;
   padding: 12px 28px;
   border-radius: 8px;
   margin: 6px;
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 15px;
   transition: var(--transition);
 }
 
-.btn:hover {
-  background: var(--red-light);
-  transform: translateY(-2px);
-}
+.btn:hover { background: var(--red-light); transform: translateY(-2px); }
 
-.btn.alt {
-  background: var(--white);
-  color: var(--black);
-}
-
-.btn.alt:hover {
-  background: var(--silver);
-}
+.btn.alt { background: var(--white); color: var(--black); }
+.btn.alt:hover { background: var(--silver); }
 
 /* 16. Footer */
 footer {
@@ -365,89 +316,167 @@ footer {
   border-top: 1px solid var(--border);
 }
 
-/* 17. Responsive design */
+footer a { color: var(--silver); }
+
+/* 17. Responsive */
 @media (max-width: 768px) {
-  body {
-    font-size: 16px;
-  }
+  body { font-size: 16px; }
 
-  nav {
-    padding: 12px 10px;
-    gap: 5px;
-    justify-content: center;
-  }
+  nav { padding: 12px 10px; gap: 5px; justify-content: center; }
+  nav .brand { width: 100%; text-align: center; margin: 0 0 5px; font-size: 17px; }
+  nav a { padding: 6px 9px; font-size: 13px; }
 
-  nav .brand {
-    width: 100%;
-    text-align: center;
-    margin: 0 0 5px;
-    font-size: 18px;
-  }
+  header.hero { padding: 55px 18px; }
+  header.page { padding: 45px 18px; }
 
-  nav a {
-    padding: 6px 9px;
-    font-size: 13px;
-  }
+  main { width: 91%; margin-top: 30px; }
+  h2 { font-size: 22px; margin-top: 40px; }
 
-  header.hero {
-    padding: 50px 18px;
-  }
+  .grid { grid-template-columns: 1fr; gap: 15px; }
+  .card { padding: 20px; }
 
-  header.page {
-    padding: 45px 18px;
-  }
-
-  main {
-    width: 91%;
-    margin-top: 30px;
-  }
-
-  h2 {
-    font-size: 22px;
-    margin-top: 40px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .card {
-    padding: 20px;
-  }
-
-  .timeline {
-    padding-right: 22px;
-  }
-
+  .timeline { padding-right: 22px; }
   .timeline .card::before,
-  .timeline .item::before {
-    right: -32px;
-  }
+  .timeline .item::before { right: -33px; }
 
-  .btn {
-    padding: 11px 23px;
-  }
+  .btn { padding: 11px 23px; }
 }
 
-/* Small phones */
 @media (max-width: 380px) {
-  nav {
-    gap: 4px;
-  }
-
-  nav a {
-    font-size: 12px;
-    padding: 5px 7px;
-  }
-
-  main {
-    width: 93%;
-  }
+  nav { gap: 4px; }
+  nav a { font-size: 12px; padding: 5px 7px; }
+  main { width: 93%; }
 }
 
 /* 18. Keyboard accessibility */
-a:focus-visible {
-  outline: 2px solid var(--red-light);
-  outline-offset: 4px;
+a:focus-visible { outline: 2px solid var(--red-light); outline-offset: 4px; }
+
+/* optional: عناصر إنجليزية خاصة لو عايز تفرضها */
+code, .latin, .tech-term {
+  font-family: "Space Grotesk", monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ========================================
+   19. PAGE TRANSITIONS (نظام واحد بس، شغال في Firefox)
+   الدخول: CSS  |  الخروج: transitions.js بيضيف .page-leaving
+======================================== */
+body { animation: page-enter 0.45s ease both; }
+
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
+
+body.page-leaving {
+  animation: page-exit 0.22s ease both;
+  pointer-events: none;
+}
+
+@keyframes page-exit { to { opacity: 0; } }
+
+/* ========================================
+   20. X-RAY INTRO (index.html فقط، مرة في الجلسة)
+======================================== */
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, rgba(181, 18, 32, 0.16), transparent 48%),
+    #090909;
+  pointer-events: none;
+  animation: intro-exit 2.8s ease forwards;
+}
+
+.no-intro .site-intro { display: none !important; }
+
+.site-intro::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(181, 18, 32, 0.28);
+  pointer-events: none;
+}
+
+.intro-content {
+  position: relative;
+  max-width: 850px;
+  animation: intro-rise 0.8s ease 0.1s both;
+}
+
+.intro-kicker {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--silver);
+  margin-bottom: 22px;
+}
+
+.intro-title {
+  direction: ltr;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(40px, 9vw, 85px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  color: var(--white);
+}
+
+.intro-title span { color: var(--red-light); }
+
+.intro-divider {
+  width: 75px;
+  height: 3px;
+  background: var(--red-light);
+  margin: 25px auto;
+  box-shadow: 0 0 18px rgba(223, 41, 56, 0.6);
+  animation: intro-line 0.8s ease 0.4s both;
+}
+
+.intro-project-name {
+  font-family: var(--font-head);
+  font-size: clamp(15px, 3vw, 21px);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 2;
+  margin: 0 auto;
+}
+
+.intro-meta {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  margin-top: 24px;
+}
+
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes intro-line {
+  from { width: 0; }
+  to   { width: 75px; }
+}
+
+@keyframes intro-exit {
+  0%, 75% { opacity: 1; visibility: visible; }
+  100%    { opacity: 0; visibility: hidden; }
+}
+
+/* 21. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .site-intro { display: none; }
 }

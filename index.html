@@ -4,9 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تطور تقنيات الذكاء الاصطناعي وحدود قدراتها | الرئيسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Prevent the intro from replaying during the same browser session. -->
+<script>
+try {
+  if (sessionStorage.getItem("xrayIntroSeen") === "1") {
+    document.documentElement.classList.add("no-intro");
+  } else {
+    sessionStorage.setItem("xrayIntroSeen", "1");
+  }
+} catch (error) {
+  // If sessionStorage is unavailable, allow the intro to play normally.
+}
+</script>
+
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="site-intro" aria-hidden="true">
+  <div class="intro-content">
+    <span class="intro-kicker">X-RAY / PRESENTS</span>
+    <div class="intro-title">AI<span>//</span>RESEARCH</div>
+    <div class="intro-divider"></div>
+    <p class="intro-project-name">تطور تقنيات الذكاء الاصطناعي وحدود قدراتها</p>
+    <span class="intro-meta">TECHNOLOGY • CAPABILITIES • LIMITS</span>
+  </div>
+</div>
 <nav>
   <span class="brand">مشروع الذكاء الاصطناعي</span>
   <a href="index.html" class="active">الرئيسية</a>
@@ -46,5 +72,6 @@
 </main>
 
 <footer>بحث مدرسي: تطور تقنيات الذكاء الاصطناعي وحدود قدراتها</footer>
+<script src="transitions.js" defer></script>
 </body>
 </html>
